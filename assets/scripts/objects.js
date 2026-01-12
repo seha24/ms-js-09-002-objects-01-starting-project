@@ -31,11 +31,16 @@ const renderMovies = (filter = '') => {
     // const { title: movieTitle } = info;
     // let text = movieTitle.toUpperCase() + ' - ';
 
-    let { getFormattedTitle } = movie;
-    getFormattedTitle = getFormattedTitle.bind(movie);
-    let text = getFormattedTitle() + ' - ';
-
+    // let { getFormattedTitle } = movie;
     // let text = movie.getFormattedTitle() + ' - ';
+
+    // let { getFormattedTitle } = movie;
+    // getFormattedTitle = getFormattedTitle.bind(movie);
+    // let text = getFormattedTitle() + ' - ';
+
+    const { getFormattedTitle } = movie;
+    // let text = getFormattedTitle.call(movie) + ' - ';
+    let text = getFormattedTitle.apply(movie) + ' - ';
 
     for (const key in info) {
       if (key !== 'title') {
@@ -80,7 +85,8 @@ const addMoviehandler = () => {
   renderMovies();
 };
 
-const searchMovieHandler = () => {
+const searchMovieHandler = function () {
+  console.log(this);
   const filterTerm = document.getElementById('filter-title').value;
   renderMovies(filterTerm);
 };
