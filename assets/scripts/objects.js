@@ -26,8 +26,13 @@ const renderMovies = (filter = '') => {
 
     console.log(otherProps);
 
-    const { title: movieTitle } = info;
-    let text = movieTitle + ' - ';
+    // const { title: movieTitle } = info;
+    // let text = movieTitle.toUpperCase() + ' - ';
+
+    // const { getFormattedTitle } = movie;
+    // let text = getFormattedTitle() + ' - ';
+
+    let text = movie.getFormattedTitle() + ' - ';
 
     for (const key in info) {
       if (key !== 'title') {
@@ -54,6 +59,16 @@ const addMoviehandler = () => {
       [extraName]: extraValue,
     },
     id: Math.random(),
+
+    /*
+    getFormattedTitle: function () {
+      return this.info.title.toUpperCase();
+    },
+    */
+
+    getFormattedTitle() {
+      return this.info.title.toUpperCase();
+    },
   };
 
   movies.push(newMovie);
