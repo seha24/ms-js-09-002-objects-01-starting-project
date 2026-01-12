@@ -1,10 +1,12 @@
 //
 //
 //
+
+'use strict';
 const addMovieBtn = document.getElementById('add-movie-btn');
 const searchBtn = document.getElementById('search-btn');
 
-movies = [];
+const movies = [];
 
 const renderMovies = (filter = '') => {
   const movieList = document.getElementById('movie-list');
@@ -29,10 +31,11 @@ const renderMovies = (filter = '') => {
     // const { title: movieTitle } = info;
     // let text = movieTitle.toUpperCase() + ' - ';
 
-    // const { getFormattedTitle } = movie;
-    // let text = getFormattedTitle() + ' - ';
+    let { getFormattedTitle } = movie;
+    getFormattedTitle = getFormattedTitle.bind(movie);
+    let text = getFormattedTitle() + ' - ';
 
-    let text = movie.getFormattedTitle() + ' - ';
+    // let text = movie.getFormattedTitle() + ' - ';
 
     for (const key in info) {
       if (key !== 'title') {
@@ -67,6 +70,7 @@ const addMoviehandler = () => {
     */
 
     getFormattedTitle() {
+      console.log(this);
       return this.info.title.toUpperCase();
     },
   };
